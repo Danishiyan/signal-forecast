@@ -1,6 +1,6 @@
 # Signal Lab · Wireless signal forecasting
 
-[**Try Signal Lab in your browser →**](https://danishiyan.github.io/signal-forecast/) · No installation or sign-in required.
+[**Try Signal Lab in your browser →**](https://danishiyan.github.io/signal-forecast/) · No installation or sign-in required. [Three-minute walkthrough](Walkthrough.md)
 
 Can a model predict a wireless fade half a millisecond ahead? I tested a PyTorch LSTM against three alternatives on simulated NVIDIA Sionna channels. Each forecast uses eight past signal-to-noise ratio readings.
 
