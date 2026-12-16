@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Lab · Wireless forecasting</title>
+<link rel="stylesheet" href="./style.css">
+<header><nav><b class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#393bbb"/><path d="M6 18h5l4-10 4 18 4-12 2 4h3" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>Signal Lab</b><span id="status">Loading…</span><a href="https://github.com/Danishiyan/signal-forecast" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main>
+<div class="intro"><div><small>DANISHIYAN G.J · WIRELESS RESEARCH &nbsp; / &nbsp; SIONNA PHY</small>
+<h1>Signal forecast</h1>
+<p>Use eight signal-to-noise ratio (SNR) readings to predict the next half millisecond.</p></div>
+<button id="download" disabled>↓ &nbsp; Export CSV</button></div>
+<section class="tools"><label>Receiver speed <select id="speed" disabled></select></label><span id="trace"></span><button id="next" disabled>Next trace &nbsp; →</button></section>
+<div class="grid">
+<section class="chart"><h2>Signal history <span>· dB</span></h2>
+<div class="legend"><span>● &nbsp;Observed</span><span>◆ &nbsp;Forecast</span><span id="key" hidden>○ &nbsp;Actual</span></div>
+<svg id="plot" role="img" aria-label="Signal history"></svg>
+<div class="axis">Time relative to latest reading (ms)</div>
+</section>
+<section class="result" aria-live="polite"><small>LSTM &nbsp; / &nbsp; +0.5 MS</small>
+<h2>Predicted SNR</h2><div class="number"><b id="value">—</b> dB</div>
+<div class="pair">Latest reading <b id="latest">—</b></div><div class="pair">Predicted change <b id="change">—</b></div>
+<button id="reveal" disabled>Reveal actual reading</button><div id="answer"></div></section>
+</div>
+<form id="form" novalidate><div class="line"><h2>Input readings <span>· dB</span></h2><button type="button" id="reset" disabled>Reset trace</button></div>
+<p>Oldest to newest, 0.5 ms apart. Edit any value to try your own sequence.</p>
+<div id="inputs"></div><div class="line"><div id="notice" role="status"></div><button class="primary" id="run" disabled>Run forecast &nbsp; →</button></div></form>
+<footer><b>How it works</b> · A PyTorch LSTM trained on NVIDIA Sionna simulations runs locally in your browser. Your readings stay on this device.
+At 22.5 m/s, the LSTM reduced mean absolute error from 3.79 to 1.72 dB compared with repeating the last reading across five runs.
+<a href="https://github.com/Danishiyan/signal-forecast/blob/main/Phase_09.md">View experiment ↗</a><br><br><b>Model limits</b> · Simulated 3.5 GHz TDL-A signals. The model trained at 15 and 30 m/s. At 40 m/s it was less accurate than repeating the latest reading. Speed selects an example and is never sent to the model.</footer>
+</main><script src="./app.js"></script></html>

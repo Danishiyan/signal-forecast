@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!api.py
+!predict.py
+!model.py
+!requirements-api.txt
+!phase9/
+phase9/*
+!phase9/selected.pt
+!web/
+!web/**

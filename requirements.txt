@@ -1,0 +1,5 @@
+matplotlib==3.11.2
+numpy==2.5.5
+scikit-learn==1.10.0
+sionna-no-rt==2.2.1
+-r requirements-api.txt

@@ -1,0 +1,12 @@
+services:
+  dashboard:
+    build: .
+    image: signal-forecast:phase12
+    ports:
+      - "127.0.0.1:${SIGNAL_PORT:-8766}:7860"
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

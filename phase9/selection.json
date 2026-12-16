@@ -1,0 +1,12 @@
+{
+  "settings": {
+    "Last": 0,
+    "Ridge": 1,
+    "Trees": 2,
+    "LSTM": 30
+  },
+  "selected": "LSTM",
+  "saved_seed": 200,
+  "input": "8 finite SNR readings in dB, oldest first, spaced 0.5 ms apart",
+  "output": "SNR in dB 0.5 ms after the last input"
+}
