@@ -4,7 +4,7 @@
 
 Can a model predict a wireless fade half a millisecond ahead? I tested a PyTorch LSTM against three alternatives on simulated NVIDIA Sionna channels. Each forecast uses eight past signal-to-noise ratio readings.
 
-**Key result** — At an unseen 22.5 m/s, the LSTM reduced mean absolute error by 55% compared with repeating the last reading. At 40 m/s, it lost to that simple baseline. The result illustrates why testing outside the training range matters.
+**Key result** — At an unseen 22.5 m/s, the LSTM reduced mean absolute error by 55% compared with repeating the last reading. At 40 m/s, outside its training range, it was 26% worse than that simple baseline (6.63 vs 5.27 dB, five runs). The result shows why testing outside the training range matters.
 
 ![Five-run evaluation at five receiver speeds](phase9/comparison.png)
 
@@ -39,6 +39,8 @@ Independent student project by Danishiyan G.J. The results describe simulated ch
 Open [Signal Lab](Signal_Lab.html) in a browser. It works offline. Guess the next SNR, reveal it, then compare your error with each model. Use the speed selector to see how the ranking changes. Rebuild this page with `python dashboard.py` after running the default experiment.
 
 ## Mean absolute error in dB
+
+Earlier single-run experiment (15–30 m/s). The five-run results, including 40 m/s, are in [Phase 9](Phase_09.md).
 
 | Speed | Last reading | Ridge | Extra trees | LSTM | Mixed LSTM |
 |---|---:|---:|---:|---:|---:|
